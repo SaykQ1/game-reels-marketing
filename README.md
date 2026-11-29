@@ -54,3 +54,7 @@ references/business-suite.md
 scripts/make.py             reel renderer
 scripts/compose_reels.py    per-reel music synthesiser
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
