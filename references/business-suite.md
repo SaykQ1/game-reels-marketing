@@ -18,7 +18,7 @@ first, and get one explicit "yes" before entering anything.
 - **The scheduling horizon:** Business Suite has a limit on how far ahead you can schedule. Check the limit the
   UI shows. If 30 days don't fit, schedule the first batch now and note when to schedule the rest.
 
-- **Short loops are "manual" rows.** A trending sound can't be attached here, so those reels are posted by the
+- **Silent reels are "manual" rows.** A trending sound can't be attached here, so those reels are posted by the
   user from the phone (`short-loops.md`). List them in the table with their day and time, and don't upload them.
 
 Ask: "Shall I schedule these N reels as shown?" Proceed only on a clear yes.
@@ -34,7 +34,7 @@ For each reel, in order:
 2. **Upload the mp4.** If the browser tool can't attach local files, ask the user to drag the file in, or to pick
    it in the dialog. Tell them the exact path.
 3. **Caption:** paste the full caption from `CAPTIONS.md`.
-4. **Cover:** upload `renders/<name>_cover.jpg` (make.py writes it), or choose that frame if the UI only allows a frame.
+4. **Cover:** choose the frame the plan names, if the UI allows it.
 5. **Audio:** keep the original audio. The music is ours, so no licensed track is needed.
 6. **Scheduling:** choose "Schedule", set the date and time from the table, and check the timezone.
 7. Confirm, then wait until the reel shows as **Scheduled** before starting the next. If an upload fails, retry

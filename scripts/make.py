@@ -35,10 +35,13 @@ Config:
   vo     false = a text-led reel: no voice, the lines appear as on-screen text at reading pace over the music
   end_style  "overlay" (default): the logo and CTA sit over live footage (end_bg, or the last shot carrying on);
          "card": the old blurred logo card. Keep the ending short either way: a static card is where viewers leave
-  punch  [anchors] or "emph": a small punch-in that holds to the end of the shot (a new look without a new clip)
-  cover_at  anchor of the cover frame (default 1.0): renders/<name>_cover.jpg, the hook over that frame
+  punch  [anchors]: a gentle push-in that holds to the end of the shot. Only on a real payoff, 2 per reel at most and
+         3 s apart; never on every word (it makes people feel sick)
+  captions  burned-in captions of the lines: off by default for a voiced reel (true turns them on), always on for a
+         text-led one (its lines are the captions). The hook and labels show either way
+  cover  true (or project.json "cover": true) also writes renders/<name>_cover.jpg (off by default);  cover_at  its frame
   caption_y  where the captions sit (default 1300);  hook_y  where the hook sits (default 380; lower it when the action is up there)
-project.json may also set "vo", "end_style", "punch", "end_bg" and "grade": {"contrast", "saturation", "sharpen"}
+project.json may also set "vo", "captions", "end_style", "end_bg" and "grade": {"contrast", "saturation", "sharpen"}
 (1.0 = untouched) for every reel. REELS_OUT = another output folder (default renders/).
 Every render prints "lint" lines for the things that lose viewers (a long end card, a slow opening, text under
 Instagram's UI). Fix them or know why not.
@@ -248,6 +251,7 @@ def make(day):
     cfg = json.loads((ROOT / "days" / f"{name}.json").read_text(encoding="utf-8"))
     opt = lambda key, default=None: cfg.get(key, PROJECT.get(key, default))   # a reel's own setting, else the project's
     VO, END = opt("vo", True), opt("end_style", "overlay")
+    CAPS = opt("captions", not VO)   # off for a voiced reel unless asked for; a text-led reel is its captions
     random.seed(sum(map(ord, name)))
     UI_KEEP.clear()
     UI_KEEP.update({c: (v[0], v[1]) for c, v in cfg.get("ui_keep", {}).items()})
@@ -310,8 +314,9 @@ def make(day):
     # cuts dissolve softly; a flash (white pop + whoosh) and a shake are only where a config asks for them
     flashes = [at(a) for a in cfg.get("flash", [])]
     punches = [at(a) for a in cfg.get("shake", [])]
-    punch_in = opt("punch", [])
-    punch_in = [w["t"] for ln in L[:-1] for w in ln["words"] if w["emph"]] if punch_in == "emph" else [at(a) for a in punch_in]
+    punch_in = cfg.get("punch") or []
+    assert punch_in != "emph", "punch: name the 1-2 moments; a punch on every emphasised word makes people feel sick"
+    punch_in = sorted(at(a) for a in punch_in)
     labels = [(at(a), at(b), block(txt, 88 if len(rest) < 2 else rest[1], COLOURS.get(rest[0] if rest else "cream")),
                rest[2] if len(rest) > 2 else 330) for a, b, txt, *rest in cfg.get("labels", [])]
     timer = [at(x) for x in cfg["timer"]] if cfg.get("timer") else None
@@ -381,7 +386,7 @@ def make(day):
         sh = 14 * (1 - since_punch / 0.25) if since_punch < 0.25 else 0
         shake = (random.uniform(-sh, sh), random.uniform(-sh, sh))
         z = (za + (zb - za) * min(p, 1)) * (1 + 0.04 * max(0, 1 - since_punch / 0.2))
-        z *= 1 + 0.07 * sum(ease((t - c) / 0.1) for c in punch_in if s0 <= c <= t)   # each punch-in holds until the cut
+        z *= 1 + 0.045 * sum(ease((t - c) / 0.45) for c in punch_in if s0 <= c <= t)   # a gentle push-in that holds until the cut
 
         if clip == "end":
             age = t - s0
@@ -469,7 +474,7 @@ def make(day):
                 else text_img([(f"{int(el // 60)}:{el % 60:05.2f}", col)], 92)
             paste_center(fr, img, W / 2, 210, 1.25 * pop(t - timer[1]) if t >= timer[1] else 1.0)
 
-        if clip != "end":
+        if clip != "end" and CAPS:
             for g in groups:
                 if g[0]["t"] <= t < g[-1]:
                     for img, cx, sc, wt in caption(g):
@@ -487,9 +492,11 @@ def make(day):
     if END == "card" and (LENGTH - end_at) / LENGTH > 0.15:
         lint.append(f"the end card is {LENGTH - end_at:.1f}s of {LENGTH:.1f}s: viewers leave on a static card. Use end_style overlay or shorten it")
     if not [c for c in cuts[1:] + punch_in if c <= 3.0]:
-        lint.append("nothing changes on screen in the first 3 s: open on the payoff, or cut/punch in sooner")
+        lint.append("nothing changes on screen in the first 3 s: open on the payoff, or cut sooner")
     if end_at / max(1, len(cuts)) > 3.6:
-        lint.append(f"shots average {end_at / len(cuts):.1f}s: add a shot or a punch-in so something changes every 2-3 s")
+        lint.append(f"shots average {end_at / len(cuts):.1f}s: add a shot so something changes every 2-3 s")
+    if len(punch_in) > 2 or any(b - a < 3.0 for a, b in zip(punch_in, punch_in[1:])):
+        lint.append(f"{len(punch_in)} punch-ins: 2 at most, 3 s apart, only on a payoff. More zooming makes people feel sick")
     if len(cfg["hook"].split()) > 8:
         lint.append(f"the hook is {len(cfg['hook'].split())} words: 8 at most, readable in a second")
     game = str(PROJECT.get("game", "")).lower()
@@ -507,7 +514,8 @@ def make(day):
 
     out = OUT
     out.mkdir(parents=True, exist_ok=True)
-    frame_at(min(at(cfg.get("cover_at", 1.0)), LENGTH - 0.1), cover=True).save(out / f"{name}_cover.jpg", quality=93)
+    if opt("cover", False):
+        frame_at(min(at(cfg.get("cover_at", 1.0)), LENGTH - 0.1), cover=True).save(out / f"{name}_cover.jpg", quality=93)
     video = out / f"{name}_video.mp4"
     n = int(LENGTH * FPS)
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),

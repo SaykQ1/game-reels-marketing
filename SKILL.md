@@ -4,11 +4,13 @@ description: End-to-end Instagram marketing (reels and feed posts) for an indie 
   1. Research the audience, competitors and the current Instagram algorithm, and find the game's differentiator.
   2. Write a 30-day plan of reels and feed posts, with a profile photo.
   3. Record a fresh set of in-engine gameplay shots for every reel.
-  4. Compose original music per reel, then voice, caption and render vertical 1080x1920 reels built for retention.
-  5. Make carousels and single-image posts (1080x1350) from the same footage, and write the captions.
+  4. Render vertical 1080x1920 reels built for retention, either AI-voiced with original music or silent for a
+  sound added inside Instagram (it asks which).
+  5. Make feed posts (carousels and single images, 1080x1350) from the same footage, and write the captions.
   6. Open the Instagram account with the user (asking for their email first).
   7. Schedule every reel and post in Meta Business Suite through the user's browser.
   8. Read Insights and fix reels that aren't being watched.
+  It always starts by asking whether to make a post or a reel.
   Use this skill whenever the user wants reels, TikToks, shorts, carousels, feed posts or social videos for a game,
   says their reels get no views, or wants Instagram marketing for
   a game, a launch or demo campaign, a content calendar for a game account, a game's Instagram page, or to
@@ -31,8 +33,17 @@ deliverable.
 `references/retention.md` before writing a hook or a shot list: it holds the audit of what went wrong and the rules
 that came out of it (open on the payoff, no static end card, don't sound like an advert, rotate formats).
 
-**About 1 reel in 3 is a short loop**: under 10 s, looping, memorable, with a sound trending in the US added
-inside Instagram. Read `references/short-loops.md` before planning one.
+## First, always ask: a post or a reel?
+
+Before anything else, ask the user with the AskUserQuestion tool, in their language:
+1. **Post or reel?** (or both, for a plan). A post goes to phase 6 (`references/posts.md`); a reel to the rest.
+2. **For a reel: AI voice-over or silent?**
+   - **AI voice-over:** an edge-tts narrator over the reel's own composed music (`make.py` defaults).
+   - **Silent:** no voice and no music in the file (`"vo": false, "music": false`); the user adds a trending
+     sound inside Instagram and posts it from the phone. Read `references/short-loops.md`. Most are short loops.
+   Both kinds stay in use; never decide for the user. In a 30-day plan, propose a mix and let them change it.
+3. **The idea.** Offer 3–4 ideas from the code inventory and let the user pick, then record fresh shots for it.
+   Never build a reel around leftover clips.
 
 Talk to the user in their language. The reels themselves are English unless the user says otherwise.
 
@@ -48,8 +59,8 @@ happy. The user may jump in at any phase, e.g. only "schedule these reels". Star
 - **Cadence:** how often to post. The default is 1 a day for 30 days: about 22 reels and 8 feed posts.
 - **Account type:** Creator or Business? Only a Creator account has the full music library that trending sounds
   need (`references/short-loops.md`).
-- **Voice:** will the user record their own voice for some reels? A real voice beats TTS. Otherwise most reels are
-  text-led (`"vo": false`) and the synthetic voice is used sparingly.
+- **Voice:** AI voice-over or silent is asked per reel (above). If the user would record their own voice, that
+  beats TTS.
 - **If reels are already out and not being watched:** start at phase 9, then come back to re-cut.
 - **Account:** does the game already have an Instagram account? If not, phase 8 opens one, and that starts by
   **asking for the email address** to sign up with.
@@ -75,8 +86,8 @@ details, and **"claims we must not make"** (the false or unprovable ones). Publi
 - **Reels and posts in one calendar:** about 2 posts for every 5 reels, never both on one day. The post types are
   in `references/posts.md`.
 - **Formats rotate** (`references/retention.md`): short loop, moment, text-led, before/after, role POV, question,
-  dev diary, explainer. About 1 reel in 3 is a short loop; mark those "manual" in the calendar, since a trending
-  sound can only be added by hand in the app on the day. No format more than twice in a row, and the explainer at most once a week.
+  dev diary, explainer. Each reel is marked AI-voiced or silent, as the user chose; silent ones are "manual" in
+  the calendar, since a trending sound can only be added by hand in the app on the day. No format more than twice in a row, and the explainer at most once a week.
 
 - **Two phases:**
   - Days 1–15 promote the demo and lead with the differentiator.
@@ -92,7 +103,6 @@ details, and **"claims we must not make"** (the false or unprovable ones). Publi
   - voice lines;
   - a CTA from the bank (soft only). At most 1 reel in 3 points at the store; the rest say "Follow for more" or
     nothing. The game's name is never in the first line;
-  - a cover frame (`cover_at`);
   - a "who sends this to whom";
   - a caption keyword;
   - a music mood;
@@ -136,7 +146,10 @@ Build a sampler for the user (7 s of each, concatenated) and let them approve by
   - The config format is in the script's docstring.
 - **Pacing (the user's tested middle ground):**
   - A shot arrives together with its line (anchor `"L2-0.3"`) and cuts 0.5–1 s after the line ends (`gaps`).
-  - Something changes every 2–3 s: a new shot, or a `punch` (a small held punch-in) on an emphasised word.
+  - Something changes every 2–3 s, mostly by cutting to a new shot.
+  - Zoom only where the moment calls for it: a slow drift inside a shot is fine, a `punch` (gentle push-in) goes
+    on a real payoff only, 2 per reel at most and 3 s apart. Never on every word: constant zooming makes people
+    feel sick. The lint flags more.
   - A short loop is 5–9 s (`"loop": true, "music": false`); a single moment 7–15 s; a small story 15–25 s; only
     the explainer reaches 30 s.
   - Never speed footage up to fit, and never leave dead air: a silent gap needs a reason on screen.
@@ -150,13 +163,14 @@ Build a sampler for the user (7 s of each, concatenated) and let them approve by
     - `zoom`: energetic, rhythm, roguelite.
   - Propose the style with a one-line reason in the plan, and let the user confirm it on the first reel.
   - A flash or shake only where it earns it.
-  - The hook shows for the first ~3 s. Captions are burned in word by word at fixed places.
+  - The hook shows for the first ~3 s.
+  - Burned-in captions are not on every reel. A voiced reel has none unless the plan or the user asks
+    (`"captions": true`); a text-led reel's lines are its captions.
   - All text stays inside y 250–1500, clear of Instagram's own UI. Labels go at y≈1450 at the lowest.
   - The ending is 2–3 s of live footage with the logo and CTA over it (`end_style: overlay`, the default). The
     blurred logo card (`card`) is only for a launch announcement.
   - `"vo": false` makes a text-led reel: no narrator, the lines land as text over the music.
   - `project.json` → `"grade"` lifts flat footage a little (e.g. contrast 1.05, saturation 1.1). Text is never graded.
-  - Each render also writes `renders/<name>_cover.jpg`, the cover to upload with the reel.
 - **Audio:** the game's own SFX are mixed at the right moments, because engines don't record audio.
 - **Audio level:** the mix is normalised to about -14 LUFS, Instagram's playback level.
 - **QA:** run `python qa.py renders/day_NN.mp4`. It writes the first 3 s (a frame every 0.5 s) and a
@@ -197,9 +211,9 @@ Read `references/instagram-setup.md`. In short:
 Read `references/business-suite.md`.
 - Build the schedule table first: date, time, timezone, file, caption.
 - Get the user's explicit OK on it, because scheduling publishes to the public.
-- Then, in their browser, for each reel: Create reel → upload → cover → caption → schedule. For each post:
+- Then, in their browser, for each reel: Create reel → upload → caption → schedule. For each post:
   Create post → upload the slides in order → caption → schedule.
-- Short loops with a trending sound are not scheduled: hand the user the file, cover, caption, the sound's name
+- Silent reels (a trending sound) are not scheduled: hand the user the file, caption, the sound's name
   and its start second, with the day and time to post from the phone (`references/short-loops.md`).
 - Finally, verify the whole list in the Planner and report what was scheduled, including anything that failed.
 
@@ -212,8 +226,9 @@ promise views: a new account starts slowly, and the rates per view are what to j
 
 ## Files this skill bundles
 
-- `scripts/make.py`: the reel renderer. It handles voice (edge-tts) or text-led reels, captions, shots, punch-ins,
-  genre-matched transitions, the live end overlay, music ducking, the HUD layer, the cover and the retention lint.
+- `scripts/make.py`: the reel renderer. It handles AI-voiced (edge-tts), text-led and silent reels, optional
+  captions, shots, gentle punch-ins, genre-matched transitions, the live end overlay, loops, music ducking, the HUD
+  layer, an optional cover and the retention lint.
 - `scripts/make_posts.py`: carousels and single-image posts from the recorded frames.
 - `scripts/qa.py`: the opening sheet and the strip of a rendered reel, with Instagram's UI areas shaded.
 - `scripts/beats.py`: the beat grid of a trending sound, so a short loop can be cut to it (`uv run`).

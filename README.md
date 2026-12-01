@@ -10,16 +10,17 @@ garden game made in Unity.
    algorithm and the game's own code. Together they find the differentiator and the claims the reels must not make.
 2. **Plan.** It writes a 30-day plan of reels and feed posts in two phases: demo promotion first, then reels that stay correct after
    release. It also makes a profile photo.
-3. **Record.** It captures fresh in-engine shots for every reel. `references/recorder.md` covers the recorder
+3. **Record.** It asks first whether to make a post or a reel (and for a reel, AI voice-over or silent), then captures fresh
+   in-engine shots for every reel. `references/recorder.md` covers the recorder
    design and its pitfalls.
 4. **Music.** It composes an original synthesised track for every reel (`scripts/compose_reels.py`).
 5. **Render.** It renders 1080x1920 reels with:
    - a voice-over from edge-tts;
-   - word-by-word captions;
+   - word-by-word captions where a reel needs them (off by default for voiced reels);
    - text-led reels with no narrator, when that fits better;
    - short looping reels (under 10 s) rendered without music, for a trending sound added inside Instagram;
-   - a hook, punch-ins, and the logo and CTA over live footage instead of a static end card;
-   - a cover image, and lint warnings for the things that lose viewers;
+   - a hook, gentle punch-ins on the payoff only, and the logo and CTA over live footage instead of a static end card;
+   - lint warnings for the things that lose viewers;
    - music that dips under the voice;
    - transitions that match the genre: dissolve, cut, dip, push or zoom (`scripts/make.py`).
 6. **Posts.** It makes carousels and single-image posts (1080x1350) from the same footage (`scripts/make_posts.py`).

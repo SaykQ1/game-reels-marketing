@@ -26,13 +26,14 @@ why, and every item below is now a rule. `make.py` prints a `lint` line for the 
   - weak: "ONE BUILDS. ONE GROWS." (a slogan) · "YOU CAN PAINT THE POTS" (a feature)
   - strong: "SOMEONE MOVED INTO OUR BIRDHOUSE" · "MY CO-OP PARTNER CAN'T TOUCH MY HAMMER" · "THE NEIGHBOURS
     PHOTOGRAPHED OUR MESS"
-- **Something changes on screen by 3 s**: a cut, or a `punch` on the emphasised word.
-- **It works muted.** The hook and captions carry it alone. Check `qa.py`'s opening sheet with no sound.
+- **Something changes on screen by 3 s**: a cut, or the moment itself happening.
+- **It works muted.** The hook and the footage carry it. Check `qa.py`'s opening sheet with no sound.
 - Write 3 hooks for each reel and keep the best. If the `hook-writer-sms` or `reels-script` skill is installed, use it.
 
 ## The middle
 
-- Something new every 2–3 s: a new shot, a punch-in, a label, a sound. Shots still run at their real speed.
+- Something new every 2–3 s: a new shot, a label, a sound. Shots still run at their real speed. A push-in only on
+  the payoff, at most twice a reel: constant zooming makes people feel sick.
 - One idea a reel. 7–15 s is enough for a single moment; 15–25 s for a small story. Go longer only when every
   second earns it.
 - Open a question early ("…and someone moved in") and answer it late. The payoff shot shown at the start may

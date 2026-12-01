@@ -12,6 +12,11 @@ The user's first 15 reels were not being watched ("reelslarım izlenmiyor"). The
 - **Rotate formats.** A narrator, 4 shots and a logo on every reel was the whole account; now no format runs more
   than twice in a row.
 - **All text inside y 250–1500.**
+- **Ask first: a post or a reel; for a reel, AI voice-over or silent.** The user (2026-12-02): silent reels get
+  their sound inside Instagram, AI voice-over reels continue ("iptal olmadı, sadece bana sorsun"), and the
+  skill makes posts too ("başta sorsun post mu reels mi").
+- **No cover image and no constant captions.** "Kapak görseli yapmasına gerek yok, sabit altyazı olmasına da
+  gerek yok sürekli." Covers are off; captions only where a reel needs them.
 - **Not every reel is long.** The user: "reelslar hep uzun, bazen de 10 saniyeden kısa… o dönemde viral olan bir
   ses… Amerika bölgesi… Instagram'ın içinden eklenecek… loop'ta olacak… akılda kalıcı içerikler". So about 1 reel
   in 3 is a short loop: under 10 s, looping, memorable, with a US-trending sound added inside Instagram
@@ -42,7 +47,9 @@ The user's first 15 reels were not being watched ("reelslarım izlenmiyor"). The
 - **The middle ground.** The first cut was hectic: fast cuts, a shake on every word, a flash on every cut. The second
   was "acayip yavaş" (way too slow): 6.5 s holds with 3–4 s of silence. What the user approved:
   - a new shot arrives with its voice line and cuts 0.5–1 s after the line;
-  - shots run 2–4 s, and a longer one gets a punch-in so the picture still changes;
+  - shots run 2–4 s;
+  - zoom only where it fits the moment, never constant: "yakınlaştırma yerine göre olmalı, mide bulandırıcı
+    olamamalı" (zoom must suit the moment, never nauseating). At most 2 push-ins a reel, 3 s apart;
   - reels run 7–25 s;
   - this is still not the hectic first cut: no shake on every word, no flash on every cut;
   - a longer explainer reel is fine when the user asks for one.

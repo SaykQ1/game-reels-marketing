@@ -4,7 +4,8 @@ The user's rule (2026-12-01): the reels were all long. **Some reels must be unde
 that is trending in the US at that moment, added inside Instagram.** They must be memorable: one image or joke
 people remember and send, not a small version of a long reel.
 
-**Mix:** about 1 reel in 3 is a short loop. The rest keep their own composed music.
+**Which reels:** the user chooses per reel between AI voice-over and silent (sound added in Instagram); SKILL.md
+asks. Silent reels are mostly short loops like these.
 
 ## What a short loop is
 
@@ -42,13 +43,13 @@ and can be muted for copyright.
   elsewhere. If it isn't in the picker, choose another from the list; don't route around it.
 - **Scheduling.** Meta Business Suite and other schedulers cannot attach Instagram's trending sounds. These reels
   are posted **by hand from the phone**. Put them in the calendar as "manual" and give the user the file, the
-  cover, the caption, the sound's name and the second of the sound to start from.
+  caption, the sound's name and the second of the sound to start from.
 
 ## Cutting to the beat (optional, and worth it)
 
 If the user sends the sound (a file, or a link to a reel that uses it, fetched with the `watch` skill's yt-dlp):
 `uv run beats.py sound.mp3 <start_seconds>` prints a `"beats"` line for the reel's config. Then anchors `"B0"`,
-`"B4"` put cuts and punch-ins on the beats, and the action's peak goes on a strong beat. Tell the user the start
+`"B4"` put cuts on the beats, and the action's peak goes on a strong beat. Tell the user the start
 second so they pick the same part of the sound in the app. Without the sound, cut on the action and keep the loop
 clean; it still works.
 
@@ -58,7 +59,7 @@ clean; it still works.
 {"loop": true, "music": false, "length": 5.0,
  "hook": "US AFTER WATERING\nONE (1) PLANT", "hook_y": 1330,
  "shots": [[0, "d13_pots_duo", 1.0, 1.0, 1.0], [2.25, "d13_pots_duo", 3.25, 1.06, 1.06]],
- "transition": {"type": "cut"}, "sfx": [], "cover_at": 2.6}
+ "transition": {"type": "cut"}, "sfx": []}
 ```
 
 - `loop` holds the hook for the whole reel, drops the end card and eases the last 0.3 s back into the first frame.
@@ -71,5 +72,5 @@ clean; it still works.
 1. New reel → pick `renders/<name>.mp4`.
 2. Audio → search the sound's name → drag to the start second from the plan.
 3. Volume: the sound at full, the original audio low or off.
-4. Cover → `renders/<name>_cover.jpg`. Caption from `CAPTIONS.md`.
+4. Cover: pick a frame in the app. Caption from `CAPTIONS.md`.
 5. Share at the planned time. Trending sounds can't be drafted far ahead: if the trend has passed, swap the sound.
