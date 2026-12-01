@@ -3,6 +3,20 @@
 Every rule here came from the user rejecting or correcting a reel in the Tidy Botanical campaign. Treat them as the
 house style for every game.
 
+## Retention (read `retention.md`)
+
+The user's first 15 reels were not being watched ("reelslarım izlenmiyor"). The audit of those renders set these:
+- **Open on the payoff.** Frame 1 is the reel's best moment, already in motion.
+- **No static end card.** The logo and CTA go over live footage, 2–3 s.
+- **Don't sound like an advert.** The game's name is never in line 1, and most reels don't point at the store.
+- **Rotate formats.** A narrator, 4 shots and a logo on every reel was the whole account; now no format runs more
+  than twice in a row.
+- **All text inside y 250–1500.**
+- **Not every reel is long.** The user: "reelslar hep uzun, bazen de 10 saniyeden kısa… o dönemde viral olan bir
+  ses… Amerika bölgesi… Instagram'ın içinden eklenecek… loop'ta olacak… akılda kalıcı içerikler". So about 1 reel
+  in 3 is a short loop: under 10 s, looping, memorable, with a US-trending sound added inside Instagram
+  (`short-loops.md`).
+
 ## Content
 
 - **Something engaging on screen, every reel.** The characters do things and the reel builds to a payoff: a
@@ -27,9 +41,10 @@ house style for every game.
 
 - **The middle ground.** The first cut was hectic: fast cuts, a shake on every word, a flash on every cut. The second
   was "acayip yavaş" (way too slow): 6.5 s holds with 3–4 s of silence. What the user approved:
-  - a new shot arrives with its voice line and cuts about 1 s after the line;
-  - shots run 3–4.5 s;
-  - reels run 15–30 s;
+  - a new shot arrives with its voice line and cuts 0.5–1 s after the line;
+  - shots run 2–4 s, and a longer one gets a punch-in so the picture still changes;
+  - reels run 7–25 s;
+  - this is still not the hectic first cut: no shake on every word, no flash on every cut;
   - a longer explainer reel is fine when the user asks for one.
 - **Transitions match the game, not a fixed house style.** For Tidy Botanical (cozy) the user liked soft dissolves,
   and then said the render style must follow each game's content and tone ("oyunun içeriği ve tarzına göre
@@ -38,7 +53,8 @@ house style for every game.
     and confirm it on the first reel.
   - Flash and shake stay rare accents in any style.
 - **Never speed footage up** to fit a length.
-- **Every reel gets its own music.** One shared track across all reels was rejected.
+- **Every reel gets its own music.** One shared track across all reels was rejected. The exception is a short
+  loop, which is rendered without music and gets its trending sound in the app.
 - **English** voice, captions and CTA, unless the user says otherwise.
 
 ## Safety and privacy

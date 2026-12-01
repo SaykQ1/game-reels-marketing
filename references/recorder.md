@@ -74,6 +74,13 @@ game-specific commands won't transfer, but the architecture will.
     wait loop rather than sitting through a long timeout.
 14. **Fog and lighting.** A fresh game state looks dusty and the complete state looks warm. Choose the state for
     the story beat.
+15. **Crowds spread out.** The game's own cheering crowd takes random spots along 20 m of fence, and a 9:16 frame
+    holds about 2.5 m of it. Add a recorder command that stages the group for the frame (`party <x> <n> [spacing]`:
+    two staggered rows, shoulder to shoulder), then shoot it from several angles in one run (wide, low, close,
+    side) so the reel can cut between them.
+16. **Record for the idea, never the other way round.** A reel cut from leftover clips was rejected ("fikirler çok
+    kötü… stokta olan kliple yaptın"). Decide the idea first, let the user pick it, then open the engine and record
+    it. If the engine is closed, open it; don't fall back on old footage.
 
 ## Workflow per reel
 
